@@ -39,5 +39,5 @@ export default function Ball({
         left: x,
         backgroundColor: color,
     }}
-        onClick={onClick}></div>
+        onMouseDown={onClick}></div>
 }
