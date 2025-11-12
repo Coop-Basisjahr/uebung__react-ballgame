@@ -1,73 +1,18 @@
-# React + TypeScript + Vite
+# React State Ballgame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Analysiere den Code im `App.tsx`. Die Komponente `Ball.tsx` musst du nicht verstehen, du darfst sie aber natürlich anschauen, wenn es dich interessiert.
 
-Currently, two official plugins are available:
+## Bälle erstellen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Erweitere den Button `New Ball` so, dass ein neuer Ball generiert wird. Wenn du alles richtig machst, wird auf der Webseite ein neuer Ball erscheinen, der auf der Seite herumspringt.
 
-## React Compiler
+## Bälle löschen
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Wenn man mit der Maus auf einen Ball klickt, sollte dieser wieder verschwinden. Entferne also den entsprechenden Ball aus dem Array `balls`, sobald er angeklickt wird.
 
-## Expanding the ESLint configuration
+## Bonusaufgabe
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Wenn die Seite geladen wird, sollen 5 Bälle herumspringen.
+- Alle 3 Sekunden soll automatisch ein neuer Ball generiert werden.
+- Wenn keine Bälle mehr vorhanden sind, ist das Spiel vorbei.
+- Miss die Zeit, die ein Spieler braucht, um alle Bälle zu entfernen. Gib sie auf der Konsole aus.
